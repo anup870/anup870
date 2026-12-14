@@ -13,6 +13,9 @@ I came into software from mechanical engineering, so I like problems where ML me
 **[f1-chatbot](https://github.com/anup870/f1-chatbot)**: a fully local Formula 1 assistant. An intent router picks between SQL stats over 75 years of results, hybrid RAG (BM25 + vectors + RRF) with citations, and the OpenF1 live API. A small local LLM (Qwen 2.5 3B) ties it together, and its numbers are checked against the database so it can't make them up. Has a 57-case eval set and tests in CI.
 `Python` `FastAPI` `llama.cpp` `ChromaDB` `sentence-transformers` `SQLite`
 
+**[machine-health-copilot](https://github.com/anup870/machine-health-copilot)**: an agent that does a reliability engineer's first pass on vibration alarms. It pulls the trend, matches envelope-spectrum peaks to bearing defect frequencies, runs a fault classifier, searches the maintenance notes and drafts a work order that a human has to approve. Every number in its summary is checked against tool outputs. The end-to-end eval runs 80 random assets, scores 100% on standard and 85% on hard (early-stage faults, noisy sensors), and runs in CI.
+`Python` `scikit-learn` `SciPy` `FastAPI` `tool-calling LLM agents` `Ollama`
+
 #### 💼 What I do at work (not open source)
 
 - **RAG assistant** over internal technical docs with LangChain, Pinecone and HuggingFace embeddings, with metadata filtering so answers stay grounded
