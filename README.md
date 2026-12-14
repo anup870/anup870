@@ -16,6 +16,9 @@ I came into software from mechanical engineering, so I like problems where ML me
 **[machine-health-copilot](https://github.com/anup870/machine-health-copilot)**: an agent that does a reliability engineer's first pass on vibration alarms. It pulls the trend, matches envelope-spectrum peaks to bearing defect frequencies, runs a fault classifier, searches the maintenance notes and drafts a work order that a human has to approve. Every number in its summary is checked against tool outputs. The end-to-end eval runs 80 random assets, scores 100% on standard and 85% on hard (early-stage faults, noisy sensors), and runs in CI.
 `Python` `scikit-learn` `SciPy` `FastAPI` `tool-calling LLM agents` `Ollama`
 
+**[mcp-support-agent](https://github.com/anup870/mcp-support-agent)**: a support agent that can issue refunds and cancel orders, but can't change anything without a human approving it. The tools live on an MCP server, and the LangGraph agent reads each tool's MCP annotations to decide what needs an `interrupt()` for approval. It's evaluated on 22 tasks (policy refusals, escalations, identity checks, prompt injection) by comparing the final database against gold actions, and reports pass^k.
+`Python` `MCP` `LangGraph` `LangChain` `SQLite` `Ollama`
+
 #### 💼 What I do at work (not open source)
 
 - **RAG assistant** over internal technical docs with LangChain, Pinecone and HuggingFace embeddings, with metadata filtering so answers stay grounded
